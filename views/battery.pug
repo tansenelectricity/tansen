@@ -1,0 +1,70 @@
+doctype html
+html
+  head
+    meta(charset="utf-8")
+    meta(http-equiv="X-UA-Compatible" content="IE=edge")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    meta(name="description" content="Provides battery information")
+    meta(name="theme-color" content="#7f7fff")
+    
+    title Battery Information
+    
+    // FontAwesome
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous")
+    
+    // Google font
+    link(href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet")
+    
+    // Local style
+    link(rel="stylesheet" href="/css/battery.css")
+    // JavaScript code
+    // script(src="./battery.js" defer)
+    
+  body
+    header
+      h1
+        div#lightbulb
+          i.fas.fa-battery-full
+        span Battery Information
+    main
+      section
+        h2 Battery Log
+        table
+          thead
+            tr
+              th.date Date
+              th Time
+              th V
+              th C
+              th Chg (%)
+              th TTD
+              th RC (mAh)
+              th Tmp (&deg;C)
+              th.cycle CC
+              th TTFC
+          tbody
+            for res in result
+                tr
+                  td.date #{res.created_at.toString().substr(4, 11)}
+                  td #{res.created_at.toString().substr(15, 6)}
+                  td #{res.voltage.value/1000}
+                  td #{res.current.value/1000}
+                  td #{res.charge_percentage.value}#{res.charge_percentage.unit}
+                  td #{res.time_to_discharge.value}#{res.time_to_discharge.unit}
+                  td #{res.remaining_capacity.value}
+                  td #{((res.temprature.value - 32) * (5/9)).toFixed(2)}
+                  td.cycle #{res.cycle_count.value}
+                  td #{res.time_to_fullcharge.value}#{res.time_to_fullcharge.unit}
+        #achro
+          strong V: 
+          span voltage | 
+          strong C: 
+          span Current | 
+          strong TTD: 
+          span Time to Discharge | 
+          strong RC: 
+          span Remaining Capacity | 
+          strong CC: 
+          span Cycle Count | 
+          strong TTFC: 
+          span Time to Full Charge
